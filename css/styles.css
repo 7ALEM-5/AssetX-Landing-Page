@@ -500,7 +500,7 @@ html[lang="en"] .about .statement { line-height: 1.4; }
 .pilot p { color: rgba(255,255,255,.78); }
 
 /* Contact */
-.contacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.contacts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .contact-card {
   display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(12px); box-shadow: var(--shadow);
@@ -513,6 +513,7 @@ html[lang="en"] .about .statement { line-height: 1.4; }
 .cc-ico svg { width: 24px; height: 24px; }
 .cc-ico.wa { background: linear-gradient(135deg, #25D366, #128C4B); }
 .cc-ico.mail { background: linear-gradient(135deg, #2F6DB5, #0B3A7A); }
+.cc-ico.in-ico { background: linear-gradient(135deg, #0A66C2, #084A8E); }
 .cc-ico.fb { background: linear-gradient(135deg, #3B82F6, #1E3A8A); }
 
 /* Footer */
@@ -523,7 +524,8 @@ html[lang="en"] .about .statement { line-height: 1.4; }
 .copy { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
 
 /* Directions of trade */
-.ways { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.ways { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ways b { margin-inline-end: 8px; color: var(--orange-ink); }
 .ways li {
   padding: 14px 16px; border-radius: var(--radius-sm); font-weight: 700; text-align: center;
   border: 1px solid var(--border); border-bottom: 3px solid var(--orange-2); background: var(--surface);
@@ -593,7 +595,6 @@ a.room:hover { background: #FFB061; transform: translateY(-2px); }
   .scroll-cue { display: none; }
   .values { grid-template-columns: repeat(2, 1fr); }
   .trust-grid { grid-template-columns: 1fr; }
-  .ways { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 860px) {

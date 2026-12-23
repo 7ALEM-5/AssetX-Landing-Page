@@ -1,6 +1,6 @@
 # Worthava — Landing Page
 
-The landing page for **Worthava**, a marketplace in Egypt for surplus and used assets, open to businesses and individuals. Anyone can sell what they no longer need, or buy for less than new.
+The landing page for **Worthava**, a B2B and B2C marketplace in Egypt. Companies sell their surplus and used assets, and businesses and individuals buy them for less than new.
 
 ## Features
 - Arabic (default, RTL) and English, with a language toggle
@@ -8,7 +8,7 @@ The landing page for **Worthava**, a marketplace in Egypt for surplus and used a
 - Fully responsive: mobile, tablet, desktop
 - Subtle scroll-reveal animations and transitions; respects `prefers-reduced-motion`
 - Scroll-driven "under construction" finale: the logo assembles piece by piece
-- Contact through WhatsApp (prefilled message), email and Facebook
+- Contact through WhatsApp (prefilled message), email, LinkedIn and Facebook
 
 ## Structure
 ```
