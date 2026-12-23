@@ -1,4 +1,4 @@
-/* AssetX — interactions: language, theme, menu, reveal, tabs, counters. */
+/* Worthava — interactions: language, theme, menu, reveal, tabs, counters. */
 (function () {
   'use strict';
 
@@ -29,9 +29,8 @@
       if (v != null) el.innerHTML = v;
     });
     document.title = t(lang, 'meta.title');
-    var msg = encodeURIComponent(t(lang, 'wa.msg'));
     document.querySelectorAll('.js-wa').forEach(function (a) {
-      a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + msg;
+      a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t(lang, a.getAttribute('data-wa') || 'wa.msg'));
     });
     updateThemeLabels();
     // statement highlight state is lost when innerHTML changes; re-apply if already seen
@@ -57,7 +56,7 @@
     document.querySelectorAll('.site-footer [data-action="theme"] span').forEach(function (s) { s.textContent = label; });
     document.querySelectorAll('[data-action="theme"]').forEach(function (b) { b.setAttribute('aria-label', label); });
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#070D1A' : '#F8FAFC');
+    if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#01173A' : '#F7F9FC');
   }
 
   function toggleTheme() {
@@ -182,6 +181,38 @@
         c.style.translate = (x * depth).toFixed(1) + 'px ' + (y * depth).toFixed(1) + 'px';
       });
     }, { passive: true });
+  }
+
+  /* ---------- Finale: assemble the logo while scrolling ---------- */
+  var build = document.getElementById('build');
+  // Only pin the scene when all of it fits on the screen; otherwise it stays a normal block.
+  if (build && !reduceMotion && build.firstElementChild.offsetHeight <= window.innerHeight + 1) {
+    // piece: [offset x, offset y, rotation, moment it starts moving (0-1)]
+    var FROM = {
+      w1: [-420, -260, -50, 0], w2: [60, -480, 35, 0.1], slash: [460, -300, 60, 0.2],
+      foldL: [-460, 200, -80, 0.32], ribTop: [-640, -60, -25, 0.38],
+      foldR: [460, 160, 80, 0.48], ribBot: [640, 120, 25, 0.54]
+    };
+    var pieces = Array.prototype.slice.call(build.querySelectorAll('.pc'));
+    var ticking = false;
+    build.classList.add('armed');
+    var assemble = function () {
+      ticking = false;
+      var r = build.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / (r.height - vh * 0.6)));
+      pieces.forEach(function (el) {
+        var f = FROM[el.getAttribute('data-pc')];
+        var q = 1 - Math.max(0, Math.min(1, (p - f[3]) / 0.3));
+        q = q * q * q;
+        el.style.transform = 'translate(' + (f[0] * q).toFixed(1) + 'px,' + (f[1] * q).toFixed(1) + 'px) rotate(' + (f[2] * q).toFixed(1) + 'deg)';
+        el.style.opacity = Math.min(1, (1 - q) * 2.5).toFixed(2);
+      });
+      build.classList.toggle('built', p > 0.84);
+    };
+    var queue = function () { if (!ticking) { ticking = true; requestAnimationFrame(assemble); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    assemble();
   }
 
   /* ---------- Init ---------- */
